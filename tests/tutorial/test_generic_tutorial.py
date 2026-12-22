@@ -19,6 +19,7 @@ SERVICES = set(
 TUTORIAL_NAME = "woow-esphome-modbus-scanner-v0.5.0-zh-TW.html"
 TUTORIAL = (ROOT / "docs" / "tutorial" / TUTORIAL_NAME).read_text(encoding="utf-8")
 REPOSITORY = "https://github.com/WOOWTECH/Woow_ha_esphome_modbus_scanner"
+EXAMPLE_YAML = "firmware/examples/generic-modbus-scanner.yaml"
 EXAMPLE_PROFILE = "examples/device_profiles/guanjie-ind17.json"
 READMES = {
     "README.md": "## History",
@@ -71,7 +72,7 @@ def _assert_vendor_neutral(text: str, where: str) -> None:
 # --- READMEs -------------------------------------------------------------------------
 
 
-def test_readmes_link_the_current_tutorial_and_describe_the_development_version() -> None:
+def test_readmes_link_the_current_tutorial_and_describe_the_version() -> None:
     blob = f"{REPOSITORY}/blob/main/docs/tutorial/{TUTORIAL_NAME}"
     raw = (
         "https://raw.githubusercontent.com/WOOWTECH/Woow_ha_esphome_modbus_scanner/main/"
@@ -104,6 +105,19 @@ def test_readmes_document_firmware_install_and_minimum_esphome() -> None:
         assert "modbus_scanner:\n  - modbus_id:" in text, name
         assert "modbus_controller:" in text, name
         assert "multi-bus-modbus-scanner.yaml" not in text, name
+
+
+def test_documented_firmware_is_pinned_to_the_release() -> None:
+    # An unpinned component would follow main and drift from the installed integration.
+    refs = {}
+    for name in (*READMES, f"docs/tutorial/{TUTORIAL_NAME}", EXAMPLE_YAML):
+        text = (ROOT / name).read_text(encoding="utf-8")
+        found = re.findall(r"url: https://github\.com/WOOWTECH/\S+\n[# ]+ref: (\S+)\n", text)
+        assert len(found) == 1, name
+        refs[name] = found[0]
+    assert len(set(refs.values())) == 1, refs
+    if ".dev" not in VERSION:  # a development version keeps pointing at the last release
+        assert set(refs.values()) == {f"v{VERSION}"}
 
 
 def test_readmes_state_one_gateway_one_bus() -> None:

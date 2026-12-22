@@ -24,6 +24,9 @@ def test_manifest_identity_and_hacs_layout():
     hacs = json.loads((ROOT / "hacs.json").read_text())
     assert hacs["name"] == NAME
     assert hacs["content_in_root"] is False
+    # The oldest Home Assistant HACS accepts is the one the tests run against.
+    requirements = (ROOT / "requirements-test.txt").read_text().splitlines()
+    assert f"homeassistant=={hacs['homeassistant']}" in requirements
 
 
 def test_services_yaml_exposes_exact_public_names():

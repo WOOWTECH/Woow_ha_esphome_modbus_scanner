@@ -1,5 +1,6 @@
 {
   "name": "Woow ESPHome Modbus Scanner",
   "content_in_root": false,
+  "homeassistant": "2026.7.2",
   "render_readme": true
 }
