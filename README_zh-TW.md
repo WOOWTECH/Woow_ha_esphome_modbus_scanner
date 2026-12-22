@@ -1,9 +1,8 @@
 # Woow ESPHome Modbus Scanner
 
-> **0.5.0.dev3 開發中**（`main` 分支）。0.5.0.dev1（#17）加入廠牌中立元件；
-> 0.5.0.dev3（#26）定案為一台 Gateway 一條 Bus，移除 0.5.0.dev2 的多 Bus 支援。
-> 這不是正式發行版，尚未部署，也尚未完成實機驗收。最後一次部署的版本是 0.4.0.dev1，請見
-> [歷史](#歷史)。
+> **目前版本：[0.5.0](https://github.com/WOOWTECH/Woow_ha_esphome_modbus_scanner/releases/tag/v0.5.0)。**這是第一個能掃描實體 Modbus RTU Bus 的
+> 正式版：一台 Gateway 一條 Bus，使用廠牌中立的 ESPHome 元件。實機驗收是在最後一個開發版
+> 0.5.0.dev3 上完成的，請見[歷史](#歷史)。
 
 從 Home Assistant 透過 ESPHome 節點，以唯讀、盡力而為（best-effort）的方式
 找出 RS-485 Bus 上有哪些 Modbus RTU 站號會回應。專案分成兩部分：
@@ -67,7 +66,8 @@ API 加密驗證的是用戶端，不是 HA 使用者。見[授權邊界](docs/d
 
 ## 需求
 
-- 含 ESPHome 整合的 Home Assistant（本整合依賴它）。
+- **Home Assistant 2026.7.2 或更新版本**，並含 ESPHome 整合（本整合依賴它）。較舊版本未經
+  測試，HACS 會拒絕安裝。
 - 韌體需 **ESPHome 2026.9.0 或更新版本**。較舊版本會在設定驗證時失敗，訊息為
   「requires at least ESPHome version 2026.9.0」。
 - ESP32（或其他 ESPHome 目標），UART 接 RS-485 收發器，並設有 `modbus:` hub 與
@@ -91,6 +91,7 @@ external_components:
   - source:
       type: git
       url: https://github.com/WOOWTECH/Woow_ha_esphome_modbus_scanner
+      ref: v0.5.0
       path: firmware/components
     components: [modbus_scanner]
 
@@ -379,13 +380,17 @@ WSL 或 Docker。[`tests/live/README.md`](tests/live/README.md) 說明選用的 
   [首次實機驗收](docs/history/guanjie-live-acceptance.md)、
   [雙節點驗證](docs/history/dual-node-live-acceptance.md)與
   [介面復驗 124/124](docs/history/ui-reacceptance.md)。
-- **0.4.0.dev1（最後部署版本）：**加密 API 金鑰、韌體健康狀態與 watchdog、輪詢恢復驗證、
+- **0.4.0.dev1：**加密 API 金鑰、韌體健康狀態與 watchdog、輪詢恢復驗證、
   持久化歷史、診斷、Repairs 與重新認證，部署於兩個節點。見
   [實測驗收](docs/history/hardening-live-acceptance.md)、
   [升級與回復](docs/history/hardening-upgrade-rollback.md)、
   [軟體檢查點](docs/history/hardening-software-checkpoint.md)與
   [實作階段](docs/history/implementation-phases.md)。
-  其韌體 `firmware/guanjie-scanner/` 執行 Bridge Protocol v1，會保留到這些節點重刷為止。
+  其韌體 `firmware/guanjie-scanner/` 執行 Bridge Protocol v1，會保留到移除 Legacy Gateway 支援為止。
+- **0.5.0：**廠牌中立的 `modbus_scanner` 元件、Device Profile、Scan Lease，以及一台
+  Gateway 一條 Bus。實機驗收：[通用掃描](docs/history/generic-live-acceptance.md)、
+  [單 Bus 回歸](docs/history/one-bus-regression.md)與
+  [Info 感測器](docs/history/info-disabled-live-acceptance.md)。
 - 較早的設計筆記：[0.2.0 動作與安全模型](docs/history/service-and-safety-model.md)、
   [0.2.0 測試策略](docs/history/testing.md)。以上文件都在 `docs/history/`。
 

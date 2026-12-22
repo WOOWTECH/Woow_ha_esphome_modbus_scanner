@@ -1,10 +1,9 @@
 # Woow ESPHome Modbus Scanner
 
-> **0.5.0.dev3 is under development** (on `main`). It is not a release and has
-> not been deployed or accepted on hardware yet. 0.5.0.dev1 (#17) introduced the
-> vendor-neutral component; 0.5.0.dev3 (#26) settles on one Gateway, one Bus and
-> drops the multi-Bus support of 0.5.0.dev2. The last deployed build was
-> 0.4.0.dev1; see [History](#history).
+> **Current release: [0.5.0](https://github.com/WOOWTECH/Woow_ha_esphome_modbus_scanner/releases/tag/v0.5.0).** It is the first release
+> that scans physical Modbus RTU Buses: one Gateway, one Bus, with a vendor-neutral
+> ESPHome component. Hardware acceptance was done on its last development build,
+> 0.5.0.dev3; see [History](#history).
 
 Read-only, best-effort discovery of which Modbus RTU slave IDs answer on an
 RS-485 Bus reached through an ESPHome node, driven from Home Assistant. The
@@ -80,7 +79,8 @@ does not police; API encryption authenticates clients, not HA users. See
 
 ## Requirements
 
-- Home Assistant with the ESPHome integration (this integration depends on it).
+- **Home Assistant 2026.7.2 or newer** with the ESPHome integration (this
+  integration depends on it). Older versions are untested and HACS refuses them.
 - **ESPHome 2026.9.0 or newer** for the firmware. Older versions fail
   configuration validation with "requires at least ESPHome version 2026.9.0".
 - An ESP32 (or other ESPHome target) with a UART wired to an RS-485
@@ -104,6 +104,7 @@ external_components:
   - source:
       type: git
       url: https://github.com/WOOWTECH/Woow_ha_esphome_modbus_scanner
+      ref: v0.5.0
       path: firmware/components
     components: [modbus_scanner]
 
@@ -428,7 +429,7 @@ it does not describe the current design.
   ADR 0005), the [first physical acceptance](docs/history/guanjie-live-acceptance.md),
   the [dual-node validation](docs/history/dual-node-live-acceptance.md) and the
   [UI reacceptance, 124/124](docs/history/ui-reacceptance.md).
-- **0.4.0.dev1 (last deployed build):** encrypted API keys, firmware health and
+- **0.4.0.dev1:** encrypted API keys, firmware health and
   watchdog, verified polling recovery, persisted history, diagnostics, Repairs
   and reauth, deployed to two nodes. See the
   [live acceptance](docs/history/hardening-live-acceptance.md),
@@ -436,7 +437,12 @@ it does not describe the current design.
   [software checkpoint](docs/history/hardening-software-checkpoint.md) and
   [implementation phases](docs/history/implementation-phases.md).
   Its firmware, `firmware/guanjie-scanner/`, runs Bridge Protocol v1 and stays
-  until those nodes are reflashed.
+  until Legacy Gateway support is removed.
+- **0.5.0:** the vendor-neutral `modbus_scanner` component, Device Profiles, the
+  Scan Lease and one Gateway, one Bus. Hardware acceptance:
+  [generic scan](docs/history/generic-live-acceptance.md),
+  [one-Bus regression](docs/history/one-bus-regression.md) and
+  [Info sensor](docs/history/info-disabled-live-acceptance.md).
 - Earlier design notes: [0.2.0 service and safety model](docs/history/service-and-safety-model.md),
   [0.2.0 testing strategy](docs/history/testing.md). All of these live in
   `docs/history/`.
